@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+/* 让 Tailwind 的 dark: 变体使用 .dark 类触发（而非系统偏好） */
+@custom-variant dark (&:where(.dark *));
+
+/* 基础主题变量与扩展色板（Tailwind v4 @theme） */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+/* 定义颜色与字体令牌，供类名如 bg-primary 使用 */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* 扩展自定义色彩（与现有 HTML 保持一致） */
+  --color-primary: #165DFF;
+  --color-success: #52C41A;
+  --color-processing: #FAAD14;
+  --color-waiting: #8C8C8C;
+  --color-error: #F5222D;
+
+  --color-neutral-50: #F5F7FA;
+  --color-neutral-100: #E5E6EB;
+  --color-neutral-200: #C9CDD4;
+  --color-neutral-300: #86909C;
+  --color-neutral-400: #4E5969;
+  --color-neutral-500: #272E3B;
+  --color-neutral-600: #1D2129;
+}
+
+/* 支持 class 方式的暗色模式切换 */
+html.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* 自定义工具类（与原 index.html 保持一致） */
+.content-auto {
+  content-visibility: auto;
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+}
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: rgba(134, 144, 156, 0.5);
+  border-radius: 4px;
+}
+
+.stage-connector {
+  @apply absolute w-1 bg-neutral-200 dark:bg-neutral-400 left-1/2 -translate-x-1/2;
+}
+.stage-completed {
+  @apply border-success bg-success/5 text-success;
+}
+.stage-processing {
+  @apply border-processing bg-processing/5 text-processing;
+}
+.stage-waiting {
+  @apply border-neutral-200 dark:border-neutral-400 bg-neutral-50 dark:bg-neutral-500/50 text-neutral-400;
+}
+.stage-error {
+  @apply border-error bg-error/5 text-error;
+}
+.conversation-active {
+  @apply bg-primary/5 border-l-4 border-primary shadow;
+}
+.stage-indicator-active {
+  @apply bg-primary/5 border border-primary/30 shadow;
+}
